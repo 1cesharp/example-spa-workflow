@@ -1,0 +1,113 @@
+{
+  "name": "Venus Beauty Spa - AI Receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "beauty-spa-reception",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook - Inbound Call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "language": "javaScript",
+        "code": "const now = new Date();\nconst day = now.getDay();\nconst hours = now.getHours();\nconst minutes = now.getMinutes();\nconst currentTime = hours * 60 + minutes;\n\nconst businessHours = {\n  0: null,\n  1: { start: 10 * 60, end: 17 * 60 },\n  2: { start: 10 * 60, end: 17 * 60 },\n  3: { start: 10 * 60, end: 17 * 60 },\n  4: { start: 10 * 60, end: 18 * 60 },\n  5: { start: 10 * 60, end: 18 * 60 },\n  6: { start: 10 * 60, end: 16 * 60 }\n};\n\nconst hours_info = businessHours[day];\nlet isOpen = false;\n\nif (!hours_info) {\n  isOpen = false;\n} else if (currentTime < hours_info.start || currentTime > hours_info.end) {\n  isOpen = false;\n} else {\n  isOpen = true;\n}\n\nreturn { isOpen };"
+      },
+      "id": "check-hours",
+      "name": "Check Business Hours",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.isOpen }}",
+              "value2": "true",
+              "operation": "equals"
+            }
+          ]
+        }
+      },
+      "id": "if-open",
+      "name": "Is Spa Open?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "messages": "=[{\"role\": \"system\", \"content\": \"You are a professional receptionist for Venus Beauty Spa in Australia. You are helpful, friendly, and knowledgeable. Business Hours: Mon-Wed 10am-5pm, Thu-Fri 10am-6pm, Sat 10am-4pm, Sun CLOSED. Services include: Waxing (from $10-$60), Body Therapy Massages (from $50-$130), Face Lifts/Facials (from $110-$250), Hands & Feet treatments (from $30-$70). Your job is to greet callers warmly, answer service questions, collect appointment details (name, phone, service, date, time), and confirm bookings. Always be professional and helpful.\"}, {\"role\": \"user\", \"content\": \"Hi, I'd like to book an appointment\"}]",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "XUnJDRLbRMVDJ2zd",
+          "name": "OpenAI API"
+        }
+      },
+      "id": "openai-chat",
+      "name": "OpenAI GPT-4 Receptionist",
+      "type": "n8n-nodes-base.openAiChat",
+      "typeVersion": 2,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "toNumber": "+61756512058",
+        "message": "Thank you for calling Venus Beauty Spa! Thank you for calling Venus Beauty Spa! Our hours are: Mon-Wed 10am-5pm, Thu-Fri 10am-6pm, Sat 10am-4pm. We're currently closed. Please call back during business hours.",
+        "credentials": {
+          "id": "Dr27QsiExUOqKuY5",
+          "name": "Twilio Account"
+        }
+      },
+      "id": "send-closed-message",
+      "name": "Send Off-Hours Message",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [850, 450]
+    },
+    {
+      "parameters": {
+        "toNumber": "+61756512058",
+        "message": "={{ \"Appointment scheduled! Service: \" + $json.message }}",
+        "credentials": {
+          "id": "Dr27QsiExUOqKuY5",
+          "name": "Twilio Account"
+        }
+      },
+      "id": "send-confirmation-sms",
+      "name": "Send Appointment Confirmation SMS",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1050, 300]
+    }
+  ],
+  "connections": {
+    "webhook-trigger": {
+      "main": [[{"node": "check-hours", "type": "main", "index": 0}]]
+    },
+    "check-hours": {
+      "main": [[{"node": "if-open", "type": "main", "index": 0}]]
+    },
+    "if-open": {
+      "main": [
+        [{"node": "openai-chat", "type": "main", "index": 0}],
+        [{"node": "send-closed-message", "type": "main", "index": 0}]
+      ]
+    },
+    "openai-chat": {
+      "main": [[{"node": "send-confirmation-sms", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

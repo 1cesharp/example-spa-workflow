@@ -1,0 +1,79 @@
+{
+  "businessName": "Venus Beauty Spa",
+  "businessPhone": "+61756512058",
+  "businessHours": {
+    "monday": { "open": "10:00", "close": "17:00" },
+    "tuesday": { "open": "10:00", "close": "17:00" },
+    "wednesday": { "open": "10:00", "close": "17:00" },
+    "thursday": { "open": "10:00", "close": "18:00" },
+    "friday": { "open": "10:00", "close": "18:00" },
+    "saturday": { "open": "10:00", "close": "16:00" },
+    "sunday": { "open": null, "close": null }
+  },
+  "services": {
+    "Waxing": {
+      "Eyebrows Tidy": "$25",
+      "Eyebrows Sculpture": "$30",
+      "Eyebrows Tint": "$19",
+      "Lip": "$15",
+      "Lip & Chin": "$20",
+      "Full Facial Wax": "$50",
+      "Half Legs": "$40",
+      "3/4 Legs": "$45",
+      "Full Legs": "$60",
+      "Bikini": "$30",
+      "G-String": "$38",
+      "Brazilian First Time": "$60",
+      "Brazilian Regular": "$55",
+      "Full Arms": "$45",
+      "Underarm": "$20",
+      "Lash Tint": "$22",
+      "Lash Lift": "$65"
+    },
+    "Body Therapy": {
+      "Back/Neck/Shoulders (30min)": "$50",
+      "Full Body Massage (60min)": "$75",
+      "Full Body Massage (75min)": "$90",
+      "Full Body Massage (90min)": "$110",
+      "Hot Stone Massage (60min)": "$90",
+      "Hot Stone Massage (90min)": "$130",
+      "Aromatherapy Massage (75min)": "$95",
+      "French Body Polish": "$90",
+      "Far Infrared Sauna (15min)": "$25",
+      "Far Infrared Sauna (30min)": "$45",
+      "Far Infrared Sauna (45min)": "$60",
+      "Far Infrared Sauna (60min)": "$72"
+    },
+    "Face Therapy": {
+      "Ormedic Lift": "$110",
+      "Signature Lift": "$120",
+      "Lightening Lift": "$125",
+      "Acne Lift": "$125",
+      "Wrinkle Lift": "$125",
+      "Beta Lifts": "from $145",
+      "Perfection Lifts": "from $175",
+      "Perfection Lifts Forte": "from $250",
+      "Microdermabrasion": "$120",
+      "Crystal Lymphatic Facial (90min)": "$155",
+      "Glow with C (60min)": "$125",
+      "Dermalux LED Therapy (30min)": "$75",
+      "2B Bio Peeling": "$160"
+    },
+    "Hands & Feet": {
+      "Express Manicure": "$40",
+      "Express Pedicure": "$50",
+      "Deluxe Manicure": "$60",
+      "Deluxe Pedicure": "$70",
+      "Express Callus Heels Therapy": "$40",
+      "Complete Deluxe Callus Peel Therapy": "$70",
+      "Herbal Foot Spa (30min)": "$30",
+      "Shellac Gel Polish Application": "$25",
+      "Shellac Gel Polish Removal": "$25"
+    }
+  },
+  "appointmentSettings": {
+    "minBookingNotice": 24,
+    "maxBookingDaysAhead": 90,
+    "confirmationMethod": "sms"
+  }
+}
